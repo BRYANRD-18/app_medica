@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical App Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Dashboard</h2>
+      <nav>
+        <button>📋 View Clients</button>
+        <!-- Botón que abre el modal -->
+        <button id="openModal">➕ Add Client</button>
+        <button>✏️ Edit Client</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Clients List -->
+      <section class="clients">
+        <h3>Pacientes</h3>
+        <div class="actions">
+          <input type="text" placeholder="Search client...">
+          <div>
+            <button id="openModal">Add</button>
+            <button>Edit</button>
+            <button>Delete</button>
+          </div>
+        </div>
+        <ul>
+          {% for client in clients %}
+            <li data-id="{{ client.id }}">{{ client.nombre }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <!-- Client Details -->
+      <section class="client-details">
+        <h3>Client Details</h3>
+        <div class="card">
+          {% if selected_client %}
+            <h4>{{ selected_client.nombre }}</h4>
+            <p><strong>Email:</strong> {{ selected_client.correo }}</p>
+            <p><strong>Phone:</strong> {{ selected_client.numero }}</p>
+            <p><strong>Address:</strong> {{ selected_client.direccion }}</p>
+            <p><strong>Blood Type:</strong> {{ selected_client.sangre }}</p>
+            <p><strong>Cédula:</strong> {{ selected_client.cedula }}</p>
+            <p><strong>Birth Date:</strong> {{ selected_client.fecha_registro }}</p>
+          {% else %}
+            <p>Select a client to see details</p>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Add Client -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3>Add New Client</h3>
+      <form method="POST" action="{{ url_for('agregar_paciente') }}">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="nombre" required>
+
+        <label for="phone">Número de teléfono:</label>
+        <input type="text" id="phone" name="numero" required>
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" name="correo" required>
+
+        <label for="address">Dirección:</label>
+        <input type="text" id="address" name="direccion">
+
+        <label for="blood_type">Tipo de sangre:</label>
+        <input type="text" id="blood_type" name="sangre">
+
+        <label for="cedula">Cédula:</label>
+        <input type="text" id="cedula" name="cedula">
+
+        <label for="birth_date">Fecha de nacimiento:</label>
+        <input type="date" id="birth_date" name="fecha_registro">
+
+        <button type="submit">Guardar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script para modal -->
+  <script>
+    const modal = document.getElementById("modal");
+    const openModalBtns = document.querySelectorAll("#openModal");
+    const closeBtn = document.querySelector(".close");
+
+    openModalBtns.forEach(btn => {
+      btn.onclick = () => {
+        modal.style.display = "block";
+      };
+    });
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    window.onclick = (event) => {
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
